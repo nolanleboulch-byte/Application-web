@@ -13,6 +13,8 @@
 
 include("includes/fonctions.php");
 
+echo '<a href="ajouter.php?">Ajouter</a>';
+
 $ressources=lire();
 
 foreach ($ressources As $res){
@@ -22,12 +24,12 @@ foreach ($ressources As $res){
 		$chemin=$res['type']=='document' ? "uploads/".$res['fichier'] : $res['url'];
 		echo '<a href="'.$chemin.'"target="_blank">Voir </a>';
 		echo'<p>'.$res['date'].'</p>';
-		echo '<a href="modifier.php?' .$res['id'].'">Modifier</a><br>';
-		echo '<a href="supprimer.php?' .$res['id'].'">Supprimer</a>';
+		echo '<a href="modifier.php?id=' .$res['id'].'">Modifier</a><br>';
+		echo '<a href="supprimer.php?id=' .$res['id'].'">Supprimer</a>';
 	echo'</article>';
 	
 }
-echo '<a href="ajouter.php?">Ajouter</a>';
+
 ?>
 
 
