@@ -2,8 +2,7 @@
 // 1. Initialisation
 require_once "includes/fonctions.php";
 
-$erreurs = [];          // messages d'erreur à afficher
-
+$erreurs = [];          // messages d'erreur à afficher 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -28,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	if (empty($motsCles)) {
         $erreurs[] = "Les mots clés ne sont pas renseigner";
 	}
-	if (empty($url)) {
+	if ($type=="favori"&& empty($url)) {
         $erreurs[] = "L'url n'est pas renseigné";
 	}
 	if (empty($description)) {
@@ -42,10 +41,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //    - rediriger vers la liste
     //    Sinon : on continue, la page se réaffiche avec les erreurs.
     if (empty($erreurs)) {
-		ajouter($_POST);
-        header("Location: index.php");
-        exit;
+		$id=ajouter($_POST);
+		if ($type=="document") {
+			$ext= strtolower(pathinfo($_FILES['fichier']['name'], PATHINFO_EXTENSION));
+			$destination = 'uploads/document_'.$id.'.'.$ext ;
+			if (move_uploaded_file($_FILES['fichier']['tmp_name'], $destination)) {
+				modifier($id, ["fichier"=>'document_'.$id.'.'.$ext]);
+				echo "Fichier uploadé et déplacé avec succès !";
+			} else {
+				echo "Erreur lors du déplacement du fichier.";
+			}
+		}
+		header("Location: index.php");
+		exit;
     }
+	
 }
 ?>
 
@@ -53,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>Titre de la page</title>
+    <title>Ajouter</title>
     <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
@@ -69,14 +79,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
          - un seul formulaire pour les deux types
          - valeurs saisies réaffichées
          - attention à l'attribut enctype pour l'envoi de fichier -->
-	<form action="ajouter.php" method="POST">
+	<form action="ajouter.php" method="POST" enctype="multipart/form-data">
 	<input type="radio" name="type" value="document">Document
-	<input type="radio" name="type" value="favoris">Favoris
+	<input type="radio" name="type" value="favori">Favoris
 	<p>Titre: <input type="texte" name="titre"/>
 	<p>Description:<input type="texte" name="description"/>
 	<p> Mots-clés:<input type="texte" name="mots-cles"/>
-	<p> Lien:<input type="texte" name="url "/>
+	<p> Lien:<input type="texte" name="url"/>
+	<p>Fichier:<input type="file" name="fichier"/>
 	<p> Date:<input type="Date" name="date"/>
+	
 	<input type="submit" value="valider"/>
 </form>
 
