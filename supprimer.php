@@ -16,7 +16,7 @@
 <head>
     <meta charset="utf-8">
     <title>Supprimer</title>
-    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="Style.css">
 </head>
 <body>
     <!-- Afficher les erreurs s'il y en a (une liste, par exemple) -->
