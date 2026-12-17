@@ -13,6 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $motsCles    = trim($_POST["mots-cles"] ?? "");
     $description = trim($_POST["description"] ?? "");
     $url         = trim($_POST["url"] ?? "");
+	$date         = trim($_POST["date"] ?? "");
 
     // 3. Vérifier les saisies
     //    - champs obligatoires selon le type de ressource
@@ -33,7 +34,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	if (empty($description)) {
         $erreurs[] = "Il n'y a pas de description";
     }
-	
+	if ($type=="document" && $_FILES["fichier"]["size"]==0){
+		$erreurs[] = "Il n'y a pas de fichier";
+	}
 
     // 4. S'il n'y a aucune erreur :
     //    - téléverser le fichier (si document)
@@ -82,12 +85,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	<form action="ajouter.php" method="POST" enctype="multipart/form-data">
 	<input type="radio" name="type" value="document">Document
 	<input type="radio" name="type" value="favori">Favoris
-	<p>Titre: <input type="texte" name="titre"/>
-	<p>Description:<input type="texte" name="description"/>
-	<p> Mots-clés:<input type="texte" name="mots-cles"/>
-	<p> Lien:<input type="texte" name="url"/>
+	<p>Titre: <input type="texte" name="titre" value="<?= $titre ?? "" ?>"/>
+	<p>Description:<input type="texte" name="description" value="<?= $description ?? "" ?>"/>
+	<p> Mots-clés:<input type="texte" name="mots-cles" value="<?= $motsCles ?? "" ?>"/>
+	<p> Lien:<input type="texte" name="url"/ value="<?= $url ?? "" ?>">
 	<p>Fichier:<input type="file" name="fichier"/>
-	<p> Date:<input type="Date" name="date"/>
+	<p> Date:<input type="Date" name="date"/ value="<?= $date ?? "" ?>">
 	
 	<input type="submit" value="valider"/>
 </form>
